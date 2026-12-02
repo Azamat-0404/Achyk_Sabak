@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ky" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2-топ: «Күбөлөр жана эскерүүлөр» — Үркүнгө 100 жыл</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts with Cyrillic Support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navyDeep: '#141B29',
+                        slateCard: '#1E293B',
+                        parchment: '#F8F5EE',
+                        parchmentWarm: '#EFE9DC',
+                        crimson: '#8B2635',
+                        crimsonDark: '#6B1C28',
+                        goldAccent: '#C59B27',
+                        goldLight: '#E2BE5B',
+                    },
+                    fontFamily: {
+                        serif: ['Merriweather', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8F5EE;
+            color: #141B29;
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, .font-serif-title {
+            font-family: 'Merriweather', serif;
+        }
+        .kyrgyz-ornament-bar {
+            background-image: repeating-linear-gradient(
+                90deg,
+                #C59B27 0px,
+                #C59B27 14px,
+                transparent 14px,
+                transparent 18px,
+                #8B2635 18px,
+                #8B2635 32px,
+                transparent 32px,
+                transparent 36px
+            );
+            height: 4px;
+        }
+        .card-elevated {
+            box-shadow: 0 10px 30px -5px rgba(20, 27, 41, 0.08), 0 4px 12px -2px rgba(20, 27, 41, 0.04);
+        }
+        /* Маршрут сызыгынын анимациясы */
+        .route-path {
+            stroke-dasharray: 8 6;
+            animation: dashMove 25s linear infinite;
+        }
+        @keyframes dashMove {
+            to {
+                stroke-dashoffset: -280;
+            }
+        }
+        .pass-node {
+            transition: transform 0.25s ease, filter 0.25s ease;
+            cursor: pointer;
+        }
+        .pass-node:hover {
+            transform: scale(1.12);
+        }
+        /* Билдирүү терезеси */
+        @keyframes slideFade {
+            0% { opacity: 0; transform: translateY(12px); }
+            15% { opacity: 1; transform: translateY(0); }
+            85% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-10px); }
+        }
+        .toast-item {
+            animation: slideFade 3s ease-in-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-crimson selection:text-white">
+
+    <!-- Билдирүүлөр контейнери -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Навигация -->
+    <nav class="sticky top-0 z-40 bg-navyDeep/95 backdrop-blur-md text-parchment border-b border-goldAccent/30 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Бренд / Топтун аталышы -->
+                <a href="#top" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-slateCard border border-goldAccent/50 flex items-center justify-center text-goldAccent font-serif-title font-black text-lg shadow">
+                        2
+                    </div>
+                    <div>
+                        <span class="font-serif-title font-bold text-sm sm:text-base text-parchment block leading-tight">«КҮБӨЛӨР ЖАНА ЭСКЕРҮҮЛӨР»</span>
+                        <span class="text-xs text-goldAccent hidden sm:block">Үркүнгө 100 жыл • Ачык долбоордук сабак</span>
+                    </div>
+                </a>
+
+                <!-- Десктоп шилтемелер -->
+                <div class="hidden md:flex items-center space-x-1 lg:space-x-2 text-sm font-medium">
+                    <a href="#map-section" class="px-3 py-2 rounded-lg hover:bg-slateCard hover:text-goldLight transition">Ашуулар картасы</a>
+                    <a href="#testimonies" class="px-3 py-2 rounded-lg hover:bg-slateCard hover:text-goldLight transition">Эскерүүлөр</a>
+                    <a href="#archive" class="px-3 py-2 rounded-lg hover:bg-slateCard hover:text-goldLight transition">Архивдик сүрөттөр</a>
+                    <a href="#roles" class="px-3 py-2 rounded-lg hover:bg-slateCard hover:text-goldLight transition">Топтун ролдору</a>
+                    <a href="#speaker" class="px-3 py-2 rounded-lg hover:bg-slateCard hover:text-goldLight transition ml-1">Баяндамачынын сөзү</a>
+                </div>
+
+                <!-- Мобилдик меню баскычы -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-parchment hover:bg-slateCard focus:outline-none" aria-label="Меню">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Мобилдик меню -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slateCard border-t border-goldAccent/20 px-4 pt-2 pb-4 space-y-1">
+            <a href="#map-section" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-navyDeep hover:text-goldLight">1. Кытайга качуу багыттары (Карта)</a>
+            <a href="#testimonies" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-navyDeep hover:text-goldLight">2. Күбөлөрдүн эскерүүлөрү</a>
+            <a href="#archive" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-navyDeep hover:text-goldLight">3. Архивдик сүрөттөрдүн баяны</a>
+            <a href="#roles" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-navyDeep hover:text-goldLight">4. Топтун мүчөлөрү жана ролдор</a>
+            <a href="#speaker" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-navyDeep hover:text-goldLight mt-2">5. Баяндамачынын сөзү (Суфлёр)</a>
+            <a href="#class-quiz" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-navyDeep hover:text-goldLight">6. Класска суроолор</a>
+        </div>
+    </nav>
+
+    <!-- Башкы бөлүм (Hero) -->
+    <header id="top" class="relative bg-navyDeep text-parchment overflow-hidden">
+        <!-- Фондук тоо кыркалары SVG -->
+        <div class="absolute inset-0 opacity-15 pointer-events-none">
+            <svg class="w-full h-full object-cover" viewBox="0 0 1440 480" preserveAspectRatio="none">
+                <path fill="#C59B27" d="M0,400 L220,210 L410,340 L650,130 L890,320 L1140,110 L1440,290 L1440,480 L0,480 Z"></path>
+                <path fill="#8B2635" d="M0,440 L300,280 L540,390 L810,190 L1080,360 L1440,220 L1440,480 L0,480 Z"></path>
+            </svg>
+        </div>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-crimson/30 border border-crimson text-goldLight text-xs sm:text-sm font-semibold tracking-wide mb-4">
+                        <span>🏔️ 2-ТОПТУН ДОЛБООРУ</span>
+                        <span>•</span>
+                        <span>«ҮРКҮНГӨ 100 ЖЫЛ»</span>
+                    </div>
+
+                    <h1 class="font-serif-title text-3xl sm:text-5xl font-black text-parchment leading-tight mb-5">
+                        «Күбөлөр жана эскерүүлөр»
+                    </h1>
+
+                    <p class="text-base sm:text-xl text-goldLight font-serif-title mb-4 leading-relaxed">
+                        Максаты: 1916-жылы элдин Кытайга качуу жолундагы оор сыноолорду, бийик ашуулардагы тагдырын жана ата-бабалардан калган оозеки эскерүүлөрдү класска жеткирүү.
+                    </p>
+
+                    <div class="flex flex-wrap gap-3 mt-7">
+                        <a href="#map-section" class="px-5 py-3 rounded-xl bg-goldAccent hover:bg-goldLight text-navyDeep font-bold text-sm transition shadow-lg">
+                            Картаны ачуу
+                        </a>
+                        <a href="#speaker" class="px-5 py-3 rounded-xl bg-crimson hover:bg-crimsonDark text-white font-semibold text-sm transition shadow-lg">
+                            Баяндамачынын сөзүн окуу
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3 кадамдын кыскача чек-листи -->
+                <div class="bg-slateCard/90 backdrop-blur border border-goldAccent/30 rounded-2xl p-5 sm:p-6 lg:w-96 shrink-0 shadow-xl">
+                    <h2 class="font-serif-title text-base font-bold text-goldLight uppercase tracking-wider mb-4 border-b border-parchment/15 pb-2.5">
+                        Биздин топтун 3 кадамы
+                    </h2>
+                    <ul class="space-y-3.5 text-sm">
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-crimson text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                            <div>
+                                <strong class="text-parchment block">Багыттарды аныктоо</strong>
+                                <span class="text-parchment/75 text-xs">Бедел, Какшаал, Үзөңгү-Кууш ашууларын көрсөтүү.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-crimson text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                            <div>
+                                <strong class="text-parchment block">Эскерүүлөрдү иреттөө</strong>
+                                <span class="text-parchment/75 text-xs">Аксакалдардын жана күбөлөрдүн баяндарын жеткирүү.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-crimson text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                            <div>
+                                <strong class="text-parchment block">Көрсөтмө даярдоо</strong>
+                                <span class="text-parchment/75 text-xs">Архивдик сүрөттөргө тарыхый түшүндүрмө берүү.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="kyrgyz-ornament-bar w-full"></div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+
+        <!-- 1-БӨЛҮМ: ИНТЕРАКТИВДҮҮ КАЧУУ МАРШРУТУНУН КАРТАСЫ -->
+        <section id="map-section" class="scroll-mt-20">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <span class="text-crimson font-bold text-xs sm:text-sm uppercase tracking-widest">1-кадам • Географиялык багыттар</span>
+                <h2 class="font-serif-title text-2xl sm:text-4xl font-bold text-navyDeep mt-2 mb-3">
+                    Кытайга качуу жолу жана бийик ашуулар
+                </h2>
+                <p class="text-navyDeep/75 text-sm sm:text-base">
+                    Картадагы <strong>Бедел</strong>, <strong>Какшаал</strong> же <strong>Үзөңгү-Кууш</strong> ашууларын басып, ошол багыттагы тарыхый шарттарды жана бийиктикти көрүңүз.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- SVG Схемалык карта -->
+                <div class="lg:col-span-7 bg-navyDeep rounded-2xl p-4 sm:p-6 border border-goldAccent/40 shadow-xl flex flex-col justify-between">
+                    <div class="flex items-center justify-between text-xs text-parchment/75 mb-3">
+                        <span class="font-semibold text-goldLight">🗺️ 1916-ж. күз айларындагы бозгундардын маршруту</span>
+                        <span>Ашууну басыңыз ↓</span>
+                    </div>
+
+                    <div class="relative w-full overflow-hidden rounded-xl bg-slateCard border border-parchment/10">
+                        <svg viewBox="0 0 700 420" class="w-full h-auto block" role="img" aria-label="1916-жылдагы качуу маршрутунун картасы">
+                            <defs>
+                                <linearGradient id="chinaBg" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#8B2635" stop-opacity="0.22"/>
+                                    <stop offset="100%" stop-color="#141B29" stop-opacity="0.1"/>
+                                </linearGradient>
+                            </defs>
+                            <polygon points="340,420 700,420 700,90 520,160 410,290" fill="url(#chinaBg)" />
+                            <text x="535" y="295" fill="#E2BE5B" font-size="15" font-weight="bold" font-family="Merriweather, serif">КЫТАЙ (Шинжаң)</text>
+                            <text x="520" y="322" fill="#F8F5EE" fill-opacity="0.75" font-size="12">• Үч-Турпан</text>
+                            <text x="555" y="348" fill="#F8F5EE" fill-opacity="0.75" font-size="12">• Ак-Суу</text>
+                            <text x="485" y="372" fill="#F8F5EE" fill-opacity="0.75" font-size="12">• Какшаал өрөөнү</text>
+                            <text x="45" y="55" fill="#E2BE5B" font-size="14" font-weight="bold" font-family="Merriweather, serif">КЫРГЫЗСТАН</text>
+                            <circle cx="110" cy="105" r="9" fill="#F8F5EE" stroke="#C59B27" stroke-width="3"/>
+                            <text x="65" y="88" fill="#F8F5EE" font-size="13" font-weight="bold">Чүй өрөөнү</text>
+                            <ellipse cx="355" cy="115" rx="78" ry="26" fill="#2563EB" fill-opacity="0.35" stroke="#60A5FA" stroke-width="2"/>
+                            <text x="322" y="119" fill="#DBEAFE" font-size="12" font-weight="bold">Ысык-Көл</text>
+                            <circle cx="185" cy="245" r="9" fill="#F8F5EE" stroke="#C59B27" stroke-width="3"/>
+                            <text x="115" y="232" fill="#F8F5EE" font-size="13" font-weight="bold">Нарын (Теңир-Тоо)</text>
+                            <path d="M210,395 L295,330 L385,265 L475,195 L575,115" stroke="#C59B27" stroke-width="4" stroke-dasharray="3 3" opacity="0.5"/>
+                            <text x="245" y="388" fill="#C59B27" font-size="11" opacity="0.85">Теңир-Тоо кыркалары (Чек ара)</text>
+                            <path id="route-0" d="M385,140 Q435,165 475,195 T565,335" fill="none" stroke="#E2BE5B" stroke-width="3.5" class="route-path"/>
+                            <path id="route-1" d="M194,250 Q255,295 295,330 T485,365" fill="none" stroke="#94A3B8" stroke-width="2.5" class="route-path"/>
+                            <path id="route-2" d="M118,112 Q245,190 385,265 T525,315" fill="none" stroke="#94A3B8" stroke-width="2.5" class="route-path"/>
+                            <g onclick="selectPass(0)" class="pass-node" id="node-0">
+                                <circle cx="475" cy="195" r="18" fill="#8B2635" stroke="#E2BE5B" stroke-width="3"/>
+                                <polygon points="475,184 466,202 484,202" fill="#F8F5EE"/>
+                                <rect x="498" y="177" width="122" height="28" rx="6" fill="#141B29" stroke="#E2BE5B" stroke-width="1.5"/>
+                                <text x="508" y="195" fill="#E2BE5B" font-size="12" font-weight="bold">Бедел (4 284 м)</text>
+                            </g>
+                            <g onclick="selectPass(2)" class="pass-node" id="node-2">
+                                <circle cx="385" cy="265" r="16" fill="#1E293B" stroke="#F8F5EE" stroke-width="2.5"/>
+                                <polygon points="385,255 377,271 393,271" fill="#F8F5EE"/>
+                                <rect x="242" y="248" width="122" height="28" rx="6" fill="#141B29" stroke="#94A3B8" stroke-width="1"/>
+                                <text x="250" y="266" fill="#F8F5EE" font-size="12" font-weight="bold">Үзөңгү-Кууш</text>
+                            </g>
+                            <g onclick="selectPass(1)" class="pass-node" id="node-1">
+                                <circle cx="295" cy="330" r="16" fill="#1E293B" stroke="#F8F5EE" stroke-width="2.5"/>
+                                <polygon points="295,320 287,336 303,336" fill="#F8F5EE"/>
+                                <rect x="155" y="315" width="120" height="28" rx="6" fill="#141B29" stroke="#94A3B8" stroke-width="1"/>
+                                <text x="165" y="333" fill="#F8F5EE" font-size="12" font-weight="bold">Какшаал ашуусу</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 mt-4">
+                        <button onclick="selectPass(0)" id="pass-btn-0" class="py-2.5 px-3 rounded-xl bg-crimson text-white font-bold text-xs sm:text-sm border border-goldLight transition cursor-pointer">
+                            1. Бедел ашуусу
+                        </button>
+                        <button onclick="selectPass(1)" id="pass-btn-1" class="py-2.5 px-3 rounded-xl bg-slateCard text-parchment hover:bg-slateCard/80 font-semibold text-xs sm:text-sm border border-parchment/15 transition cursor-pointer">
+                            2. Какшаал
+                        </button>
+                        <button onclick="selectPass(2)" id="pass-btn-2" class="py-2.5 px-3 rounded-xl bg-slateCard text-parchment hover:bg-slateCard/80 font-semibold text-xs sm:text-sm border border-parchment/15 transition cursor-pointer">
+                            3. Үзөңгү-Кууш
+                        </button>
+                    </div>
+                </div>
+
+                <div id="pass-info-card" class="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-8 border border-navyDeep/15 card-elevated flex flex-col justify-between">
+                    <!-- JS аркылуу толтурулат -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 2-БӨЛҮМ: КҮБӨЛӨРДҮН ЖАНА АКСАКАЛДАРДЫН ООЗЕКИ ЭСКЕРҮҮЛӨРҮ -->
+        <section id="testimonies" class="scroll-mt-20">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <span class="text-crimson font-bold text-xs sm:text-sm uppercase tracking-widest">2-кадам • Оозеки тарых</span>
+                <h2 class="font-serif-title text-2xl sm:text-4xl font-bold text-navyDeep mt-2 mb-3">
+                    Күбөлөрдүн жана аксакалдардын эскерүүлөрү
+                </h2>
+                <p class="text-navyDeep/75 text-sm sm:text-base">
+                    Ата-бабалардын башынан өткөн окуяларды жеткирүү үчүн төмөнкү эскерүүлөрдү тандап окуңуз.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-6">
+                <button onclick="selectTestimony(0)" id="test-btn-0" class="px-4 py-2.5 rounded-xl bg-navyDeep text-goldLight font-bold text-xs sm:text-sm border-2 border-goldAccent transition cursor-pointer">
+                    1-эскерүү: Бедел ашуусундагы суук
+                </button>
+                <button onclick="selectTestimony(1)" id="test-btn-1" class="px-4 py-2.5 rounded-xl bg-white text-navyDeep hover:bg-parchmentWarm font-semibold text-xs sm:text-sm border-2 border-navyDeep/15 transition cursor-pointer">
+                    2-эскерүү: Туулган жерди эңсөө
+                </button>
+                <button onclick="selectTestimony(2)" id="test-btn-2" class="px-4 py-2.5 rounded-xl bg-white text-navyDeep hover:bg-parchmentWarm font-semibold text-xs sm:text-sm border-2 border-navyDeep/15 transition cursor-pointer">
+                    3-эскерүү: Элдин бири-бирине жөлөк болушу
+                </button>
+            </div>
+
+            <div id="testimony-display" class="bg-white rounded-2xl p-6 sm:p-10 border border-navyDeep/15 card-elevated max-w-4xl mx-auto">
+                <!-- JS аркылуу толтурулат -->
+            </div>
+        </section>
+
+        <!-- 3-БӨЛҮМ: АРХИВДИК СҮРӨТТӨРДҮН БАЯНДАМАСЫ -->
+        <section id="archive" class="scroll-mt-20">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <span class="text-crimson font-bold text-xs sm:text-sm uppercase tracking-widest">3-кадам • Тарыхый көрсөтмө</span>
+                <h2 class="font-serif-title text-2xl sm:text-4xl font-bold text-navyDeep mt-2 mb-3">
+                    Архивдик сүрөттөргө түшүндүрмө
+                </h2>
+                <p class="text-navyDeep/75 text-sm sm:text-base">
+                    1916–1917-жылдардагы архивдик сүрөттөр жана документалдык материалдар эмнени баяндайт?
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl overflow-hidden border border-navyDeep/15 card-elevated flex flex-col">
+                    <div class="bg-navyDeep p-6 text-center border-b border-goldAccent/30">
+                        <svg class="w-24 h-24 mx-auto text-goldLight" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 80 L30 45 L50 65 L75 30 L95 80 Z" fill="#1E293B"/>
+                            <circle cx="28" cy="72" r="4" fill="#E2BE5B"/>
+                            <path d="M28 76 L28 88 M22 82 L34 82" />
+                            <circle cx="48" cy="74" r="3.5" fill="#E2BE5B"/>
+                            <path d="M48 78 L48 88" />
+                            <path d="M65 88 Q72 75 80 88" />
+                        </svg>
+                        <span class="inline-block mt-2 px-2.5 py-0.5 rounded bg-crimson text-white text-xs font-bold">Архив • 1916-ж. күз</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif-title font-bold text-lg text-navyDeep mb-2">
+                                1. Тоо арасындагы бозгундардын көчү
+                            </h3>
+                            <p class="text-sm text-navyDeep/80 leading-relaxed">
+                                Архивдик сүрөттөрдө кары-картаңдар, аялдар жана жаш балдар тар тоо жолдору менен мал-мүлкүн таштап, жөө-жалаңдап бара жатканы тартылган. Күзгү суук эрте түшкөндүктөн жылуу кийим жана азык-түлүк жетишсиз болгон.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-navyDeep/10 text-xs font-semibold text-crimson">
+                            Түшүндүрмө: Элдин жапырт конуш которууга аргасыз болушу.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-navyDeep/15 card-elevated flex flex-col">
+                    <div class="bg-navyDeep p-6 text-center border-b border-goldAccent/30">
+                        <svg class="w-24 h-24 mx-auto text-goldLight" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 75 L25 50 Q50 30 75 50 L80 75 Z" fill="#1E293B"/>
+                            <path d="M40 38 Q50 32 60 38" stroke="#E2BE5B" stroke-width="2.5"/>
+                            <rect x="44" y="55" width="12" height="20" />
+                            <line x1="10" y1="75" x2="90" y2="75" />
+                        </svg>
+                        <span class="inline-block mt-2 px-2.5 py-0.5 rounded bg-crimson text-white text-xs font-bold">Архив • 1916–1917-жж.</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif-title font-bold text-lg text-navyDeep mb-2">
+                                2. Чет жердеги убактылуу конуштар
+                            </h3>
+                            <p class="text-sm text-navyDeep/80 leading-relaxed">
+                                Үч-Турпан жана Ак-Суу тарапка жеткен кыргыздардын жыртык алачыктарда жана боз үйлөрдө жашаган учурлары сүрөткө түшүрүлгөн. Башпаанек жана тамак-аш тартыштыгынан эл абдан кыйналган.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-navyDeep/10 text-xs font-semibold text-crimson">
+                            Түшүндүрмө: Бөтөн жердеги оор турмуш жана мекенге болгон кусалык.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-navyDeep/15 card-elevated flex flex-col">
+                    <div class="bg-navyDeep p-6 text-center border-b border-goldAccent/30">
+                        <svg class="w-24 h-24 mx-auto text-goldLight" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="50" cy="40" r="14" fill="#C59B27" fill-opacity="0.3"/>
+                            <path d="M50 18 L50 10 M50 70 L50 62 M28 40 L20 40 M80 40 L72 40 M34 24 L28 18 M66 24 L72 18" />
+                            <path d="M15 80 Q50 60 85 80" stroke-width="2.5"/>
+                        </svg>
+                        <span class="inline-block mt-2 px-2.5 py-0.5 rounded bg-crimson text-white text-xs font-bold">Архив • 1917–1918-жж.</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif-title font-bold text-lg text-navyDeep mb-2">
+                                3. Ата Журтка кайтып келүү
+                            </h3>
+                            <p class="text-sm text-navyDeep/80 leading-relaxed">
+                                1917-жылдагы өзгөрүүлөрдөн кийин аман калган эл кайрадан Теңир-Тоого, Ысык-Көлгө жана Чүйгө кайта баштаган. Сүрөттөрдө туулган жерине жетип, чарбасын кайра куруп жаткан элдин эрктүүлүгү көрүнөт.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-navyDeep/10 text-xs font-semibold text-crimson">
+                            Түшүндүрмө: Элдин өчпөгөн руху жана туулган жерге болгон сүйүүсү.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4-БӨЛҮМ: ТОП ИЧИНДЕГИ РОЛДОР -->
+        <section id="roles" class="scroll-mt-20">
+            <div class="bg-navyDeep text-parchment rounded-3xl p-6 sm:p-10 border border-goldAccent/40 shadow-2xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 border-b border-parchment/15 pb-5">
+                    <div>
+                        <span class="text-goldLight font-bold text-xs uppercase tracking-widest">Командалык иш</span>
+                        <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-parchment mt-1">
+                            2-топтун мүчөлөрү жана ролдорду бөлүштүрүү
+                        </h2>
+                        <p class="text-sm text-parchment/75 mt-1">
+                            Ар бир ролдун ичиндеги талааны басып, өзүңөрдүн топтогу окуучулардын аты-жөнүн жазып койсоңор болот (автоматтык түрдө сакталат).
+                        </p>
+                    </div>
+                    <button onclick="clearMemberNames()" class="self-start md:self-center px-4 py-2 rounded-xl bg-slateCard hover:bg-crimson text-xs font-semibold text-parchment/80 hover:text-white border border-parchment/15 transition cursor-pointer">
+                        Аттарды тазалоо
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="bg-slateCard p-5 rounded-2xl border border-goldAccent/30 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-goldAccent text-navyDeep font-bold text-xs">1-роль</span>
+                                <span class="text-lg">🧭</span>
+                            </div>
+                            <h3 class="font-serif-title font-bold text-lg text-parchment mb-2">Лидер (Координатор)</h3>
+                            <p class="text-xs text-parchment/80 leading-relaxed mb-4">
+                                Топтун ишин уюштурат, кадамдардын так аткарылышын жана регламентти (5–7 мүнөт) көзөмөлдөйт.
+                            </p>
+                        </div>
+                        <div>
+                            <label for="role-input-0" class="block text-[11px] uppercase tracking-wider text-goldLight font-semibold mb-1">Окуучунун аты:</label>
+                            <input id="role-input-0" type="text" oninput="saveMemberName(0, this.value)" placeholder="Аты-жөнүн жазыңыз..." class="w-full px-3 py-2 rounded-xl bg-navyDeep border border-parchment/20 focus:border-goldAccent focus:outline-none text-sm text-parchment placeholder-parchment/40">
+                        </div>
+                    </div>
+
+                    <div class="bg-slateCard p-5 rounded-2xl border border-goldAccent/30 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-goldAccent text-navyDeep font-bold text-xs">2-роль</span>
+                                <span class="text-lg">🔍</span>
+                            </div>
+                            <h3 class="font-serif-title font-bold text-lg text-parchment mb-2">Изилдөөчү</h3>
+                            <p class="text-xs text-parchment/80 leading-relaxed mb-4">
+                                Ашуулар боюнча фактыларды, аксакалдардын эскерүүлөрүн жана архивдик маалыматтарды иреттейт.
+                            </p>
+                        </div>
+                        <div>
+                            <label for="role-input-1" class="block text-[11px] uppercase tracking-wider text-goldLight font-semibold mb-1">Окуучунун аты:</label>
+                            <input id="role-input-1" type="text" oninput="saveMemberName(1, this.value)" placeholder="Аты-жөнүн жазыңыз..." class="w-full px-3 py-2 rounded-xl bg-navyDeep border border-parchment/20 focus:border-goldAccent focus:outline-none text-sm text-parchment placeholder-parchment/40">
+                        </div>
+                    </div>
+
+                    <div class="bg-slateCard p-5 rounded-2xl border border-goldAccent/30 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-goldAccent text-navyDeep font-bold text-xs">3-роль</span>
+                                <span class="text-lg">🎨</span>
+                            </div>
+                            <h3 class="font-serif-title font-bold text-lg text-parchment mb-2">Жасалгалоочу (Дизайнер)</h3>
+                            <p class="text-xs text-parchment/80 leading-relaxed mb-4">
+                                Качуу багыттарынын схемасын, сүрөттөрдүн астындагы түшүндүрмөлөрдү жана постерди кооздоп жазат.
+                            </p>
+                        </div>
+                        <div>
+                            <label for="role-input-2" class="block text-[11px] uppercase tracking-wider text-goldLight font-semibold mb-1">Окуучунун аты:</label>
+                            <input id="role-input-2" type="text" oninput="saveMemberName(2, this.value)" placeholder="Аты-жөнүн жазыңыз..." class="w-full px-3 py-2 rounded-xl bg-navyDeep border border-parchment/20 focus:border-goldAccent focus:outline-none text-sm text-parchment placeholder-parchment/40">
+                        </div>
+                    </div>
+
+                    <div class="bg-slateCard p-5 rounded-2xl border border-crimson flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-crimson text-white font-bold text-xs">4-роль</span>
+                                <span class="text-lg">🎤</span>
+                            </div>
+                            <h3 class="font-serif-title font-bold text-lg text-parchment mb-2">Баяндамачы (Спикер)</h3>
+                            <p class="text-xs text-parchment/80 leading-relaxed mb-4">
+                                Топтун атынан доскага чыгып, даярдалган долбоорду класска жана мугалимге коргоп берет.
+                            </p>
+                        </div>
+                        <div>
+                            <label for="role-input-3" class="block text-[11px] uppercase tracking-wider text-goldLight font-semibold mb-1">Окуучунун аты:</label>
+                            <input id="role-input-3" type="text" oninput="saveMemberName(3, this.value)" placeholder="Аты-жөнүн жазыңыз..." class="w-full px-3 py-2 rounded-xl bg-navyDeep border border-parchment/20 focus:border-goldAccent focus:outline-none text-sm text-parchment placeholder-parchment/40">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5-БӨЛҮМ: БАЯНДАМАЧЫНЫН (СПИКЕРДИН) ДАЯР СӨЗҮ ЖАНА СУФЛЁР РЕЖИМИ -->
+        <section id="speaker" class="scroll-mt-20">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-8">
+                    <span class="text-crimson font-bold text-xs sm:text-sm uppercase tracking-widest">Доскага чыгып коргоо үчүн</span>
+                    <h2 class="font-serif-title text-2xl sm:text-4xl font-bold text-navyDeep mt-2 mb-3">
+                        Баяндамачынын (спикердин) сөзү
+                    </h2>
+                    <p class="text-navyDeep/75 text-sm sm:text-base">
+                        Бул текстти көчүрүп алып жаттасаңыз же «Суфлёр режимин» ачып, телефондон/доскадан окуп берсеңиз болот.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl border-2 border-navyDeep/15 card-elevated overflow-hidden">
+                    <div class="bg-parchmentWarm px-6 py-4 border-b border-navyDeep/10 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-crimson"></span>
+                            <span class="font-bold text-xs sm:text-sm text-navyDeep">Сүйлөө убактысы: болжол менен 3–4 мүнөт</span>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="copySpeakerText()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-navyDeep hover:bg-slateCard text-goldLight font-semibold text-xs sm:text-sm transition cursor-pointer shadow">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                                <span>Текстти көчүрүү</span>
+                            </button>
+
+                            <button onclick="openTeleprompter()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-crimson hover:bg-crimsonDark text-white font-bold text-xs sm:text-sm transition cursor-pointer shadow">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+                                <span>Суфлёр режими (Чоң экранда окуу)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="speaker-speech-content" class="p-6 sm:p-10 space-y-5 text-base sm:text-lg text-navyDeep leading-relaxed font-serif-title">
+                        <p>
+                            «Саламатсыздарбы, урматтуу мугалим жана классташтар! Биздин 2-топ — <strong>«Күбөлөр жана эскерүүлөр»</strong> тобу 1916-жылдагы Улуу Үркүн учурундагы элдин Кытайга качуу жолун жана ата-бабалардан калган оозеки эскерүүлөрдү изилдеп чыктык.
+                        </p>
+                        <p>
+                            <strong>Биринчиден, багыттар тууралуу айтсак:</strong> Падышалык жазалоочу отряддардын кысымынан улам Чүй, Ысык-Көл жана Нарын өрөөндөрүндөгү жүз миңдеген кыргыздар Кытайдын Үч-Турпан, Ак-Суу тарабына качууга аргасыз болушкан. Бозгундар деңиз деңгээлинен 4 миң метрден бийик турган <strong>Бедел, Какшаал жана Үзөңгү-Кууш</strong> ашууларын ашып өтүшкөн.
+                        </p>
+                        <p>
+                            <strong>Экинчиден, күбөлөрдүн эскерүүлөрүнө кайрылсак:</strong> Аксакалдардын айтымында, 1916-жылдын күзү өзгөчө суук келип, ашууларды калың кар баскан. Жылуу кийимсиз, азык-түлүксүз жолго чыккан эл суукка, ачкачылыкка туш болгон. Ошондой оор күндөрдө да эл бири-бирине жөлөк болуп, балдарды жана карыларды аман алып калууга аракет кылышкан.
+                        </p>
+                        <p>
+                            <strong>Үчүнчүдөн, архивдик сүрөттөр эмнени баяндайт?</strong> Ошол доордо тартылган сүрөттөрдө туулган жеринен ажырап, тоо арасында көчүп бараткан элдин абалы даана көрүнөт. Бирок канчалык оор жоготуу болбосун, элдин Ата Журтка кайтып келүү үмүтү өчкөн эмес.
+                        </p>
+                        <p class="text-crimson font-bold">
+                            Жыйынтыктап айтканда, ата-бабаларыбыздын башынан өткөн бул оор сыноо — биз үчүн чоң сабак. Бүгүнкү тынчтыкты жана эгемендүүлүктү көздүн карегиндей сактоо — ар бирибиздин ыйык милдетибиз. Көңүл бурганыңыздар үчүн чоң рахмат!»
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6-БӨЛҮМ: КЛАССКА СУРОО (МИНИ-ВИКТОРИНА) -->
+        <section id="class-quiz" class="scroll-mt-20">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-8">
+                    <span class="text-crimson font-bold text-xs sm:text-sm uppercase tracking-widest">Презентациядан кийинки суроолор</span>
+                    <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-navyDeep mt-2 mb-2">
+                        «Класска суроо» (3 кыскача суроо)
+                    </h2>
+                    <p class="text-navyDeep/75 text-sm">
+                        2-топ өз баяндамасын бүткөндөн кийин классташтарына төмөнкү 3 суроону берип, жоопторун текшерет.
+                    </p>
+                </div>
+
+                <div class="space-y-4" id="class-questions-container">
+                    <!-- 3 суроо JS аркылуу түзүлөт -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- СУФЛЁР РЕЖИМИ (ТОЛУК ЭКРАН МОДАЛДЫК ТЕРЕЗЕСИ) -->
+    <div id="teleprompter-modal" class="hidden fixed inset-0 z-50 bg-navyDeep text-parchment flex flex-col">
+        <div class="bg-slateCard border-b border-goldAccent/40 px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="px-3 py-1 rounded-lg bg-crimson text-white font-bold text-xs uppercase">Суфлёр режими</span>
+                <span class="text-xs sm:text-sm text-goldLight hidden sm:inline">2-топ: «Күбөлөр жана эскерүүлөр»</span>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="flex items-center bg-navyDeep rounded-xl border border-parchment/20 p-1">
+                    <button onclick="changePrompterFont(-3)" class="px-3 py-1.5 rounded-lg hover:bg-slateCard text-sm font-bold" title="Кичирейтүү">А-</button>
+                    <span id="prompter-font-label" class="px-2 text-xs text-goldLight font-mono">28px</span>
+                    <button onclick="changePrompterFont(3)" class="px-3 py-1.5 rounded-lg hover:bg-slateCard text-sm font-bold" title="Чоңойтуу">А+</button>
+                </div>
+
+                <button id="autoscroll-btn" onclick="toggleAutoScroll()" class="px-4 py-2 rounded-xl bg-goldAccent hover:bg-goldLight text-navyDeep font-bold text-xs sm:text-sm transition cursor-pointer">
+                    ▶ Авто-жылдыруу
+                </button>
+
+                <button onclick="closeTeleprompter()" class="px-4 py-2 rounded-xl bg-crimson hover:bg-crimsonDark text-white font-bold text-xs sm:text-sm transition cursor-pointer">
+                    ✕ Жабуу
+                </button>
+            </div>
+        </div>
+
+        <div id="prompter-scroll-area" class="flex-1 overflow-y-auto px-6 sm:px-16 lg:px-32 py-10">
+            <div id="prompter-text-body" class="max-w-4xl mx-auto space-y-8 font-serif-title leading-relaxed text-parchment" style="font-size: 28px;">
+                <!-- Текст JS аркылуу көчүрүлүп коюлат -->
+            </div>
+            <div class="h-48"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-navyDeep text-parchment/75 border-t border-goldAccent/30 mt-16">
+        <div class="kyrgyz-ornament-bar w-full"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
+            <p class="font-serif-title text-base text-parchment font-bold">
+                2-топ: «Күбөлөр жана эскерүүлөр» • «Үркүнгө 100 жыл» долбоордук сабагы
+            </p>
+            <p class="text-xs text-parchment/60 mt-1">
+                Тарыхый эстутум — урпактардын ыйык парзы
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. АШУУЛАРДЫН МААЛЫМАТТАРЫ
+        const passesData = [
+            {
+                name: "Бедел ашуусу",
+                altitude: "Деңиз деңгээлинен 4 284 м бийик",
+                region: "Ысык-Көл өрөөнү → Үч-Турпан, Ак-Суу (Кытай)",
+                weather: "Күзгү калың кар, ызгаардуу суук жана кар көчкү коркунучу.",
+                summary: "1916-жылы Ысык-Көл өрөөнүндөгү бозгундардын негизги бөлүгү дал ушул Бедел ашуусу аркылуу Кытайга өткөн. Жол өтө тар жана тик болгондуктан, жүк арткан унаалар, мал-жандыктар жана алсыз адамдар үчүн эң оор сыноого айланган.",
+                quote: "«Ашуусу бийик Беделден, аша албады кайран эл...» — Ысак Шайбеков"
+            },
+            {
+                name: "Какшаал ашуулары",
+                altitude: "Деңиз деңгээлинен 3 800 – 4 100 м бийик",
+                region: "Нарын, Ат-Башы аймагы → Какшаал өрөөнү (Кытай)",
+                weather: "Катуу шамал, аяздуу түн, отун жана башпаанектин жоктугу.",
+                summary: "Теңир-Тоо жана Нарын тараптагы көтөрүлүшчүлөр Какшаал тоо кыркаларындагы бийик ашуулар аркылуу чек арадан өтүшкөн. Аска-зоолуу татаал капчыгайларда эл ачкачылыктан жана сууктан катуу жабыркаган.",
+                quote: "«Какшаалдын белин ашканда, караңгы түн басканда...» — элдик эскерүүлөрдөн"
+            },
+            {
+                name: "Үзөңгү-Кууш багыты",
+                altitude: "Деңиз деңгээлинен 3 500 – 4 000 м бийик",
+                region: "Чүй, Кочкор, Жумгал → Үзөңгү-Кууш аркылуу Кытайга",
+                weather: "Терең капчыгайлар, муз баскан дарыя кечүүлөрү жана суук.",
+                summary: "Чүй жана Кочкор өрөөндөрүнөн чыккан бозгундар узак жол басып, Үзөңгү-Кууш өрөөнү аркылуу чек арага бет алышкан. Бул багытта элдин көпчүлүгү узак жолдо чарчап, оор жоготууларга учураган.",
+                quote: "«Үзөңгү-Кууш тар капчыгай, элдин муңун ичине каткан тарыхый жер»."
+            }
+        ];
+
+        function selectPass(index) {
+            [0, 1, 2].forEach(i => {
+                const btn = document.getElementById(`pass-btn-${i}`);
+                const route = document.getElementById(`route-${i}`);
+                const nodeCircle = document.querySelector(`#node-${i} circle`);
+
+                if (i === index) {
+                    btn.className = "py-2.5 px-3 rounded-xl bg-crimson text-white font-bold text-xs sm:text-sm border border-goldLight transition cursor-pointer shadow";
+                    route.setAttribute('stroke', '#E2BE5B');
+                    route.setAttribute('stroke-width', '4');
+                    nodeCircle.setAttribute('fill', '#8B2635');
+                    nodeCircle.setAttribute('stroke', '#E2BE5B');
+                } else {
+                    btn.className = "py-2.5 px-3 rounded-xl bg-slateCard text-parchment hover:bg-slateCard/80 font-semibold text-xs sm:text-sm border border-parchment/15 transition cursor-pointer";
+                    route.setAttribute('stroke', '#94A3B8');
+                    route.setAttribute('stroke-width', '2.5');
+                    nodeCircle.setAttribute('fill', '#1E293B');
+                    nodeCircle.setAttribute('stroke', '#F8F5EE');
+                }
+            });
+
+            const p = passesData[index];
+            const card = document.getElementById('pass-info-card');
+            card.innerHTML = `
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-full bg-crimson/10 text-crimson font-bold text-xs">${p.altitude}</span>
+                        <span class="text-xs font-semibold text-navyDeep/60">Багыт #${index + 1}</span>
+                    </div>
+                    <h3 class="font-serif-title text-2xl font-bold text-navyDeep mb-2">${p.name}</h3>
+                    <p class="text-xs sm:text-sm font-semibold text-goldAccent bg-navyDeep px-3 py-2 rounded-lg mb-4">
+                        📍 ${p.region}
+                    </p>
+                    <div class="mb-4">
+                        <span class="text-xs font-bold uppercase text-crimson block mb-1">Аба ырайы жана табигый шарт:</span>
+                        <p class="text-sm text-navyDeep/85">${p.weather}</p>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase text-navyDeep/60 block mb-1">Тарыхый баяндама:</span>
+                        <p class="text-sm text-navyDeep/90 leading-relaxed">${p.summary}</p>
+                    </div>
+                </div>
+                <blockquote class="mt-6 p-3.5 rounded-xl bg-parchmentWarm border-l-4 border-crimson font-serif-title italic text-xs sm:text-sm text-navyDeep">
+                    ${p.quote}
+                </blockquote>
+            `;
+        }
+
+        // 2. ООЗЕКИ ЭСКЕРҮҮЛӨР
+        const testimoniesData = [
+            {
+                title: "1-эскерүү: «Бедел ашуусундагы кар жана суук»",
+                source: "Ысык-Көлдүк аксакалдардын оозеки баяндамасынан",
+                text: "«1916-жылдын күзү эрте түшүп, Бедел ашуусун тизеден ашкан кар басып калган экен. Эл шашылыш аттангандыктан, көпчүлүгүндө жылуу кийим да, азык да болгон эмес. Түнкүсүн от жагууга отун табылбай, энелер балдарын бооруна кысып, бири-бирине ыктап таң атырышчу. Эртең менен жолго чыгарда суукка тоңуп калгандарды жерге жашырууга да шай келбей, көз жашын көл кылып кете беришкен...»",
+                lesson: "Бул эскерүү элдин башына түшкөн эң оор физикалык жана моралдык сыноону көрсөтөт."
+            },
+            {
+                title: "2-эскерүү: «Туулган жерди эңсөө жана Ала-Тоого болгон кусалык»",
+                source: "Кытайдын Үч-Турпан тарабына барган күбөлөрдүн эскерүүсүнөн",
+                text: "«Бөтөн жерге барганда элдин эң биринчи эңсегени — Ала-Тоонун тунук суусу менен салкын абасы болду. Аксакалдар күн сайын батыш тарапты — кыргыз жергесин карап: „Качан гана кайра өз жерибизге жетер экенбиз, сөөгүбүз Ата Журтта калса экен“ деп тилек кылышчу. 1917-жылы жол ачылганда, эл жөө болсо да туулган жерине карай агылган.»",
+                lesson: "Ата Мекенден ыйык эч нерсе жок экенин урпактарга жеткирген тарыхый сабак."
+            },
+            {
+                title: "3-эскерүү: «Кыйынчылыктагы ынтымак жана бири-бирине жөлөк болуу»",
+                source: "Нарындык карыялардын үй-бүлөлүк тарыхынан",
+                text: "«Жолдо азык түгөнгөндө, колунда бир ууч талканы бар үй-бүлө аны коңшусунун балдары менен тең бөлүшүп жечү. Аты барлар жөө баскан карыларды учкаштырып, жетим калган балдарды тууган-уруктар өз баласындай багып алышкан. Дал ошол биримдик жана боорукердик кыргыз элин толук кырылып кетүүдөн сактап калган.»",
+                lesson: "Эң оор учурда да элдин биримдиги жана адамгерчилиги жоголгон эмес."
+            }
+        ];
+
+        function selectTestimony(index) {
+            [0, 1, 2].forEach(i => {
+                const btn = document.getElementById(`test-btn-${i}`);
+                if (i === index) {
+                    btn.className = "px-4 py-2.5 rounded-xl bg-navyDeep text-goldLight font-bold text-xs sm:text-sm border-2 border-goldAccent transition cursor-pointer shadow";
+                } else {
+                    btn.className = "px-4 py-2.5 rounded-xl bg-white text-navyDeep hover:bg-parchmentWarm font-semibold text-xs sm:text-sm border-2 border-navyDeep/15 transition cursor-pointer";
+                }
+            });
+
+            const t = testimoniesData[index];
+            document.getElementById('testimony-display').innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-navyDeep/10">
+                    <span class="text-xs font-bold text-crimson uppercase tracking-wider">${t.source}</span>
+                    <span class="px-3 py-1 rounded-full bg-parchmentWarm text-navyDeep font-semibold text-xs">Оозеки тарых</span>
+                </div>
+                <h3 class="font-serif-title text-xl sm:text-2xl font-bold text-navyDeep mb-4">${t.title}</h3>
+                <p class="font-serif-title italic text-base sm:text-lg text-navyDeep/90 leading-relaxed bg-parchment p-5 sm:p-6 rounded-2xl border-l-4 border-goldAccent mb-4">
+                    ${t.text}
+                </p>
+                <div class="text-xs sm:text-sm text-navyDeep/75 flex items-center gap-2">
+                    <strong class="text-navyDeep">Тарыхый мааниси:</strong>
+                    <span>${t.lesson}</span>
+                </div>
+            `;
+        }
+
+        // 3. ТОП МҮЧӨЛӨРҮНҮН АТТАРЫН САКТОО (localStorage)
+        function saveMemberName(index, value) {
+            try {
+                localStorage.setItem(`urkun_group2_member_${index}`, value);
+            } catch (e) {}
+        }
+
+        function loadMemberNames() {
+            [0, 1, 2, 3].forEach(i => {
+                try {
+                    const saved = localStorage.getItem(`urkun_group2_member_${i}`);
+                    if (saved) {
+                        document.getElementById(`role-input-${i}`).value = saved;
+                    }
+                } catch (e) {}
+            });
+        }
+
+        function clearMemberNames() {
+            [0, 1, 2, 3].forEach(i => {
+                document.getElementById(`role-input-${i}`).value = '';
+                try {
+                    localStorage.removeItem(`urkun_group2_member_${i}`);
+                } catch (e) {}
+            });
+            showToast('Топ мүчөлөрүнүн аттары тазаланды.');
+        }
+
+        // 4. БАЯНДАМАЧЫНЫН СӨЗҮН КӨЧҮРҮҮ
+        function copySpeakerText() {
+            const content = document.getElementById('speaker-speech-content').innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = content;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Баяндамачынын сөзү көчүрүлдү!');
+            } catch (e) {
+                showToast('Көчүрүүдө ката кетти.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // 5. СУФЛЁР РЕЖИМИ (ТЕЛЕПРОМПТЕР)
+        let prompterFontSize = 28;
+        let autoScrollInterval = null;
+        let isAutoScrolling = false;
+
+        function openTeleprompter() {
+            const modal = document.getElementById('teleprompter-modal');
+            const speechHtml = document.getElementById('speaker-speech-content').innerHTML;
+            const body = document.getElementById('prompter-text-body');
+            body.innerHTML = speechHtml.replace('text-crimson', 'text-goldLight');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeTeleprompter() {
+            stopAutoScroll();
+            document.getElementById('teleprompter-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function changePrompterFont(delta) {
+            prompterFontSize = Math.min(48, Math.max(18, prompterFontSize + delta));
+            document.getElementById('prompter-text-body').style.fontSize = `${prompterFontSize}px`;
+            document.getElementById('prompter-font-label').textContent = `${prompterFontSize}px`;
+        }
+
+        function toggleAutoScroll() {
+            if (isAutoScrolling) {
+                stopAutoScroll();
+            } else {
+                isAutoScrolling = true;
+                const btn = document.getElementById('autoscroll-btn');
+                btn.textContent = '⏸ Токтотуу';
+                btn.classList.remove('bg-goldAccent', 'text-navyDeep');
+                btn.classList.add('bg-crimson', 'text-white');
+
+                const scrollArea = document.getElementById('prompter-scroll-area');
+                autoScrollInterval = setInterval(() => {
+                    scrollArea.scrollTop += 1;
+                }, 40);
+            }
+        }
+
+        function stopAutoScroll() {
+            clearInterval(autoScrollInterval);
+            isAutoScrolling = false;
+            const btn = document.getElementById('autoscroll-btn');
+            if (btn) {
+                btn.textContent = '▶ Авто-жылдыруу';
+                btn.classList.remove('bg-crimson', 'text-white');
+                btn.classList.add('bg-goldAccent', 'text-navyDeep');
+            }
+        }
+
+        // 6. КЛАССКА 3 СУРОО (МИНИ-ВИКТОРИНА)
+        const classQuestions = [
+            {
+                q: "1-суроо: Бозгундар Кытайга өтүүдө басып өткөн 3 негизги бийик ашуу кайсылар?",
+                options: ["Бедел, Какшаал, Үзөңгү-Кууш", "Төө-Ашуу, Ала-Бел, Өтмөк", "Талдык, Чыйырчык, Кызыл-Арт"],
+                correct: 0,
+                explain: "Туура! Эл кар баскан Бедел (4 284 м), Какшаал жана Үзөңгү-Кууш ашуулары аркылуу өткөн."
+            },
+            {
+                q: "2-суроо: 1916-жылы кыргыздар Кытайдын кайсы аймактарына барып башпаанек табышкан?",
+                options: ["Үч-Турпан, Ак-Суу, Какшаал өрөөнү", "Пекин жана Шанхай", "Кашкар жана Үрүмчү гана"],
+                correct: 0,
+                explain: "Туура! Бозгундардын басымдуу бөлүгү чек арага жакын Үч-Турпан, Ак-Суу жана Какшаал тарапка барышкан."
+            },
+            {
+                q: "3-суроо: Аксакалдардын эскерүүсү боюнча, эң оор күндөрдө элди сактап калган башкы сапат кайсы болгон?",
+                options: ["Биримдик жана бири-бирине жөлөк болуу", "Курал-жарактын көптүгү", "Чет элдик жардам"],
+                correct: 0,
+                explain: "Туура! Бир ууч талканды бөлүшүп жеп, карылар менен балдарга кам көргөн элдик ынтымак элди сактап калган."
+            }
+        ];
+
+        function renderClassQuestions() {
+            const container = document.getElementById('class-questions-container');
+            container.innerHTML = classQuestions.map((item, qIdx) => `
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-navyDeep/15 card-elevated">
+                    <h3 class="font-serif-title font-bold text-base sm:text-lg text-navyDeep mb-4">${item.q}</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="cq-opts-${qIdx}">
+                        ${item.options.map((opt, oIdx) => `
+                            <button onclick="answerClassQuestion(${qIdx}, ${oIdx})" class="p-3 rounded-xl border border-navyDeep/20 hover:border-goldAccent bg-parchment/50 hover:bg-parchment text-left text-xs sm:text-sm font-medium transition cursor-pointer">
+                                ${['А', 'Б', 'В'][oIdx]}) ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="cq-feedback-${qIdx}" class="hidden mt-3 p-3 rounded-xl text-xs sm:text-sm font-medium"></div>
+                </div>
+            `).join('');
+        }
+
+        function answerClassQuestion(qIdx, selectedIdx) {
+            const item = classQuestions[qIdx];
+            const btns = document.getElementById(`cq-opts-${qIdx}`).querySelectorAll('button');
+            const feedback = document.getElementById(`cq-feedback-${qIdx}`);
+
+            btns.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === item.correct) {
+                    btn.className = "p-3 rounded-xl border-2 border-green-700 bg-green-100 text-green-950 text-left text-xs sm:text-sm font-bold";
+                } else if (idx === selectedIdx) {
+                    btn.className = "p-3 rounded-xl border-2 border-crimson bg-red-100 text-red-950 text-left text-xs sm:text-sm";
+                }
+            });
+
+            feedback.classList.remove('hidden');
+            if (selectedIdx === item.correct) {
+                feedback.className = "mt-3 p-3 rounded-xl text-xs sm:text-sm font-medium bg-green-100 text-green-900 border border-green-300";
+                feedback.textContent = item.explain;
+            } else {
+                feedback.className = "mt-3 p-3 rounded-xl text-xs sm:text-sm font-medium bg-red-100 text-red-900 border border-crimson/30";
+                feedback.textContent = `Туура эмес. ${item.explain}`;
+            }
+        }
+
+        // Билдирүү көрсөтүү
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = 'toast-item bg-navyDeep text-goldLight border border-goldAccent px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-semibold';
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 3000);
+        }
+
+        // 7. НАВИГАЦИЯНЫН АКТИВДҮҮЛҮГҮН ЖАҢЫЛОО (SCROLLSPY)
+        function updateNavClasses(currentSectionId) {
+            // Десктоп шилтемелер
+            document.querySelectorAll('nav .hidden.md\\:flex a').forEach(link => {
+                if (link.getAttribute('href') === `#${currentSectionId}`) {
+                    link.classList.add('bg-crimson', 'text-white', 'shadow');
+                    link.classList.remove('hover:bg-slateCard', 'hover:text-goldLight');
+                } else {
+                    link.classList.remove('bg-crimson', 'text-white', 'shadow');
+                    link.classList.add('hover:bg-slateCard', 'hover:text-goldLight');
+                }
+            });
+
+            // Мобилдик шилтемелер
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                if (link.getAttribute('href') === `#${currentSectionId}`) {
+                    link.classList.add('bg-crimson', 'text-white');
+                    link.classList.remove('hover:bg-navyDeep', 'hover:text-goldLight');
+                } else {
+                    link.classList.remove('bg-crimson', 'text-white');
+                    link.classList.add('hover:bg-navyDeep', 'hover:text-goldLight');
+                }
+            });
+        }
+
+        // IntersectionObserver аркылуу бөлүмдөрдү көзөмөлдөө (Заманбап ыкма)
+        const observerOptions = {
+            root: null,
+            rootMargin: '-100px 0px -60% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    updateNavClasses(id);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section[id]').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Жылмакай жылдыруу жана мобилдик менюну жабуу (Баг оңдолду)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                e.preventDefault(); // Браузердин стандарттык (жана ката кетүүчү) секирүүсүн токтотобуз
+
+                // Эгер мобилдик меню ачык турса, аны жабабыз
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+
+                // Меню жабылгандан кийинки кичинекей тыныгуу (layout жаңыланышы үчүн)
+                setTimeout(() => {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                        history.pushState(null, null, targetId);
+                        
+                        // Эгер "Башкы бетке" (логотипке) басылса, активдүү баскычтарды тазалоо
+                        if (targetId === '#top') {
+                            updateNavClasses('');
+                        }
+                    }
+                }, 10);
+            });
+        });
+
+        // Мобилдик меню баскычы
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Баштапкы жүктөө
+        window.onload = function () {
+            selectPass(0);
+            selectTestimony(0);
+            loadMemberNames();
+            renderClassQuestions();
+        };
+    </script>
+</body>
+</html>
